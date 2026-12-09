@@ -13,5 +13,10 @@ if (SENTENCE.length < 1 || SENTENCE.length > 240) {
   );
 }
 
+// It must be a single sentence: no surrounding whitespace, no line breaks.
+if (SENTENCE !== SENTENCE.trim() || SENTENCE.includes("\n")) {
+  throw new Error("Sentence must be a single line with no surrounding whitespace.");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", SENTENCE, "utf8");
